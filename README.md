@@ -1,19 +1,49 @@
-[README_XiaoZhi_AI_v2.5.4.md](https://github.com/user-attachments/files/35620005/README_XiaoZhi_AI_v2.5.4.md)
-# XiaoZhi AI v2.5.4 · Freenove ESP32-S3 Touch 2.8″ · Motor 2
-
+[README_XiaoZhi_AI_v2.5.4 (1).md](https://github.com/user-attachments/files/35621010/README_XiaoZhi_AI_v2.5.4.1.md)
 <p align="center">
-  <strong>Trợ lý giọng nói tiếng Việt · Điều khiển ngoại vi qua MCP · ESP32-S3</strong>
+  <img src="assets/xiaozhi-banner.png" alt="XiaoZhi AI — trợ lý giọng nói và điều khiển thông minh trên ESP32-S3" width="100%">
 </p>
 
 <p align="center">
-  <code>Board: Freenove ESP32-S3 Touch 2.8″</code> · <code>Flash: 16 MB</code> · <code>Wake word: Hi ESP</code>
+  <img src="https://img.shields.io/badge/Firmware-v2.5.4-orange?style=flat-square" alt="Firmware v2.5.4">
+  <img src="https://img.shields.io/badge/Platform-ESP32--S3-blue?style=flat-square" alt="ESP32-S3">
+  <img src="https://img.shields.io/badge/Display-Freenove%202.8%E2%80%B3-1266cc?style=flat-square" alt="Freenove Touch 2.8 inch">
+  <img src="https://img.shields.io/badge/Language-vi--VN-brightgreen?style=flat-square" alt="Vietnamese">
+  <img src="https://img.shields.io/badge/Wake%20word-Hi%20ESP-00a6d6?style=flat-square" alt="Hi ESP">
+  <img src="https://img.shields.io/badge/Control-MCP%20%2B%20AI-7c4dff?style=flat-square" alt="MCP and AI">
+  <img src="https://img.shields.io/badge/Motor%202-GPIO44-orange?style=flat-square" alt="Motor 2 GPIO44">
 </p>
 
-> Bản firmware tiếng Việt XiaoZhi v2.5.4 dành cho **Freenove ESP32-S3 Touch 2.8″**, bổ sung ngõ relay **Motor 2** trên GPIO44 và giữ nguyên các kết nối ngoại vi đã có trong cấu hình bàn giao.
+<p align="center">
+  <a href="BAT-DAU.md">📘 Hướng dẫn bắt đầu</a> &nbsp;•&nbsp;
+  <a href="#5-nạp-firmware">⚡ Nạp firmware</a> &nbsp;•&nbsp;
+  <a href="#4-sơ-đồ-chân-phần-cứng">🔌 Sơ đồ GPIO</a> &nbsp;•&nbsp;
+  <a href="#7-tự-build-từ-source">🧰 Tự build</a> &nbsp;•&nbsp;
+  <a href="#8-kiểm-tra-sha-256">🔐 SHA-256</a>
+</p>
+
+<p align="center">
+  <strong>Nghe hiểu · Trả lời · Điều khiển · Tự động hóa</strong><br>
+  <em>Trợ lý giọng nói tiếng Việt dành cho hệ thống nhúng ESP32-S3</em>
+</p>
+
+---
+
+## 📘 Khám phá tài liệu XiaoZhi AI
+
+Tài liệu này tập hợp thông tin phát hành, sơ đồ chân, cách nạp firmware và hướng dẫn tự build cho **XiaoZhi AI v2.5.4**. Bản cấu hình hiện tại dành cho **Freenove ESP32-S3 Touch 2.8″**, sử dụng từ đánh thức **“Hi ESP”** và bổ sung điều khiển **Motor 2 qua MCP**.
+
+<p align="center">
+  <a href="BAT-DAU.md"><img src="https://img.shields.io/badge/QUICK%20START-Xem%20h%C6%B0%E1%BB%9Bng%20d%E1%BA%ABn-0877d1?style=for-the-badge" alt="Quick Start"></a>
+  <a href="#5-nạp-firmware"><img src="https://img.shields.io/badge/FIRMWARE-N%E1%BA%A1p%20t%E1%BA%A1i%200x0-ef8c22?style=for-the-badge" alt="Flash at 0x0"></a>
+</p>
+
+> ⚡ **Bắt đầu nhanh:** mở [`BAT-DAU.md`](BAT-DAU.md) để xem cách nạp qua USB-C tại `0x0`, đấu relay Motor 2 và sử dụng các câu lệnh giọng nói. Gói tài liệu này **không kèm file firmware `.bin`**; hãy đặt đúng firmware đã được bàn giao vào thư mục `firmware/` trước khi phát hành.
 
 ---
 
 ## 1. Giới thiệu
+
+> **Về hình ảnh:** ảnh hero là minh họa ý tưởng do AI tạo; hai sơ đồ luồng và pin map được dựng lại từ chân kết nối ghi trong tài liệu bàn giao. Ảnh minh họa không thay thế ảnh chụp bo mạch hoặc hướng dẫn đấu dây.
 
 **XiaoZhi AI** là firmware trợ lý giọng nói chạy trên bo mạch Freenove ESP32-S3 Touch 2.8″. Bản bàn giao này sử dụng ngôn ngữ **vi-VN**, từ đánh thức **“Hi ESP”**, và bổ sung khả năng điều khiển relay Motor 2 thông qua trợ lý hỗ trợ **MCP**.
 
@@ -57,6 +87,11 @@ flowchart TD
 
 MCP là đường tích hợp để trợ lý gọi chức năng điều khiển. Thiết bị cần được cấu hình Wi-Fi và kích hoạt với trợ lý hỗ trợ MCP trước khi dùng các câu lệnh điều khiển Motor 2.
 
+<p align="center">
+  <img src="assets/xiaozhi-control-flow.png" alt="Sơ đồ luồng lệnh giọng nói đến relay Motor 2 qua Wi-Fi và MCP" width="100%">
+</p>
+
+
 ## 4. Sơ đồ chân phần cứng
 
 | Chức năng | Chân ESP32-S3 | Ghi chú |
@@ -67,6 +102,11 @@ MCP là đường tích hợp để trợ lý gọi chức năng điều khiển
 | LM393 – DO | **GPIO3** | Ngõ ra digital |
 | Cảm biến DHT11 | **GPIO14** | Kết nối theo cấu hình bàn giao |
 | GND ngoại vi | GND | Dùng chung GND tín hiệu với bo mạch |
+
+<p align="center">
+  <img src="assets/xiaozhi-pin-map.png" alt="Bản đồ chân GPIO theo tài liệu bàn giao XiaoZhi v2.5.4" width="100%">
+</p>
+
 
 ### Đấu nối relay Motor 2
 
@@ -223,10 +263,6 @@ Trên Windows PowerShell:
 - [`SHA256SUMS.txt`](SHA256SUMS.txt): checksum để xác minh firmware.
 
 ---
-## 14.vieo thực tế 
-
-https://github.com/user-attachments/assets/c93a165b-54e3-47b4-9208-7717a42797ce
-
 
 <p align="center"><strong>XiaoZhi AI · Freenove ESP32-S3 Touch 2.8″ · v2.5.4</strong><br/>
 <sub>Tài liệu được biên soạn từ thông tin bàn giao của dự án.</sub></p>
