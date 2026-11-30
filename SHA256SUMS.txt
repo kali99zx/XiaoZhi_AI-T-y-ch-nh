@@ -1,0 +1,1 @@
+d62d7cb1e2609933c1cc32013ee67cfbc61e59dd1ada0c473b777efd4cd4609d  firmware/v2.5.4_freenove-esp32s3-display-2.8-lcd-soil-relay-dht11-motor2.bin
