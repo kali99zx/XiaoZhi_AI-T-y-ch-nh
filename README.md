@@ -1,6 +1,7 @@
 [README_XiaoZhi_AI_v2.5.4 (1).md](https://github.com/user-attachments/files/35621010/README_XiaoZhi_AI_v2.5.4.1.md)
 <p align="center">
-  <img src="assets/xiaozhi-banner.png" alt="XiaoZhi AI — trợ lý giọng nói và điều khiển thông minh trên ESP32-S3" width="100%">
+  <img <img width="1800" height="400" alt="XiaoZhi_AI_GitHub_Banner" src="https://github.com/user-attachments/assets/195b6083-85c9-4632-befd-af62aadb7531" />
+>
 </p>
 
 <p align="center">
@@ -104,7 +105,8 @@ MCP là đường tích hợp để trợ lý gọi chức năng điều khiển
 | GND ngoại vi | GND | Dùng chung GND tín hiệu với bo mạch |
 
 <p align="center">
-  <img src="assets/xiaozhi-pin-map.png" alt="Bản đồ chân GPIO theo tài liệu bàn giao XiaoZhi v2.5.4" width="100%">
+  <img <img width="1600" height="760" alt="xiaozhi-pin-map" src="https://github.com/user-attachments/assets/8665978a-5e34-461a-8b2b-9f17040e8399" />
+">
 </p>
 
 
