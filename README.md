@@ -97,7 +97,7 @@ MCP là đường tích hợp để trợ lý gọi chức năng điều khiển
 
 | Chức năng | Chân ESP32-S3 | Ghi chú |
 |---|---:|---|
-| Relay Motor 2 – IN | **RXD / GPIO44** | Logic 3,3 V; kích LOW; firmware đặt OFF khi khởi động |
+| Relay Motor 2 – IN | **RXD / GPIO44** | Logic 5V; kích LOW; firmware đặt OFF khi khởi động |
 | Relay bơm cũ | **GPIO21** | Giữ nguyên theo cấu hình bàn giao |
 | LM393 – AO | **GPIO2** | Ngõ ra analog |
 | LM393 – DO | **GPIO3** | Ngõ ra digital |
