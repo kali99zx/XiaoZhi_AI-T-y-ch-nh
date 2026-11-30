@@ -263,7 +263,7 @@ Trên Windows PowerShell:
 
 - [`BAT-DAU.md`](BAT-DAU.md): hướng dẫn nạp, đấu nối và tự build.
 - [`SHA256SUMS.txt`](SHA256SUMS.txt): checksum để xác minh firmware.
-
+web tùy chỉnh thêm https://xiaozhi.me/
 ---
 
 <p align="center"><strong>XiaoZhi AI · Freenove ESP32-S3 Touch 2.8″ · v2.5.4</strong><br/>
