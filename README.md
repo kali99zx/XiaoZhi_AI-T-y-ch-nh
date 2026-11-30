@@ -223,6 +223,10 @@ Trên Windows PowerShell:
 - [`SHA256SUMS.txt`](SHA256SUMS.txt): checksum để xác minh firmware.
 
 ---
+## 14.vieo thực tế 
+
+https://github.com/user-attachments/assets/c93a165b-54e3-47b4-9208-7717a42797ce
+
 
 <p align="center"><strong>XiaoZhi AI · Freenove ESP32-S3 Touch 2.8″ · v2.5.4</strong><br/>
 <sub>Tài liệu được biên soạn từ thông tin bàn giao của dự án.</sub></p>
